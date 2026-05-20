@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SORA — 設計図</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Noto+Serif+JP:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0d0d14;
+      --gold:   #c9a84c;
+      --cream:  #f5f0e8;
+      --dim:    rgba(245,240,232,0.55);
+      --faint:  rgba(201,168,76,0.15);
+    }
+
+    body {
+      background: var(--navy);
+      color: var(--cream);
+      font-family: 'Inter', 'Noto Serif JP', sans-serif;
+      min-height: 100vh;
+      padding: 48px 24px;
+    }
+
+    /* ── page wrapper ── */
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* ── header ── */
+    .header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .header .jp {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 11px;
+      letter-spacing: .35em;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .header h1 {
+      font-size: clamp(72px, 14vw, 120px);
+      font-weight: 900;
+      letter-spacing: -.02em;
+      line-height: 1;
+      color: var(--cream);
+      text-shadow: 0 0 40px rgba(201,168,76,.35);
+    }
+    .header .divider {
+      width: 64px;
+      height: 2px;
+      background: var(--gold);
+      margin: 20px auto;
+    }
+    .header .sub {
+      font-size: 13px;
+      letter-spacing: .25em;
+      color: var(--dim);
+      text-transform: uppercase;
+    }
+
+    /* ── grid ── */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* ── card ── */
+    .card {
+      border: 1px solid rgba(201,168,76,.25);
+      padding: 28px;
+      position: relative;
+      background: rgba(201,168,76,.03);
+    }
+    .card.full {
+      grid-column: 1 / -1;
+    }
+    .card.highlight {
+      border-color: var(--gold);
+      background: rgba(201,168,76,.07);
+    }
+
+    .card-label {
+      font-size: 10px;
+      letter-spacing: .35em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      font-family: 'Noto Serif JP', serif;
+    }
+    .card h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+    .card p {
+      font-size: 13.5px;
+      color: var(--dim);
+      line-height: 1.8;
+    }
+
+    /* ── dream quote ── */
+    .dream-quote {
+      font-size: 15px;
+      color: var(--cream);
+      line-height: 2;
+      border-left: 2px solid var(--gold);
+      padding-left: 20px;
+      margin-bottom: 20px;
+    }
+
+    /* ── vision pills ── */
+    .vision-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .vision-list li {
+      font-size: 13px;
+      color: var(--dim);
+      padding: 8px 14px;
+      border: 1px solid rgba(201,168,76,.2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .vision-list li span.icon {
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    /* ── session design ── */
+    .session-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 12px;
+      align-items: flex-start;
+    }
+    .session-badge {
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      padding: 4px 10px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .session-info {
+      font-size: 13px;
+      color: var(--dim);
+      line-height: 1.7;
+    }
+    .session-info strong {
+      color: var(--cream);
+      font-size: 14px;
+    }
+
+    /* ── money ── */
+    .money-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(201,168,76,.12);
+    }
+    .money-row:last-child { border-bottom: none; }
+    .money-row .label { font-size: 13px; color: var(--dim); }
+    .money-row .amount { font-size: 18px; font-weight: 700; color: var(--gold); }
+    .money-total {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--dim);
+    }
+    .money-total .big {
+      display: block;
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--gold);
+      text-shadow: 0 0 20px rgba(201,168,76,.4);
+      margin-top: 4px;
+    }
+
+    /* ── flow ── */
+    .flow {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .flow-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .flow-line {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .flow-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+    .flow-connector {
+      width: 1px;
+      flex: 1;
+      min-height: 24px;
+      background: rgba(201,168,76,.3);
+    }
+    .flow-text {
+      padding-bottom: 20px;
+    }
+    .flow-text strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 2px;
+    }
+    .flow-text span {
+      font-size: 12px;
+      color: var(--dim);
+    }
+
+    /* ── todo ── */
+    .todo-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .todo-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--dim);
+    }
+    .todo-list li .checkbox {
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid rgba(201,168,76,.5);
+      flex-shrink: 0;
+    }
+
+    /* ── message ── */
+    .message {
+      text-align: center;
+      padding: 40px 28px;
+      border: 1px solid rgba(201,168,76,.3);
+      background: rgba(201,168,76,.05);
+      grid-column: 1 / -1;
+    }
+    .message p {
+      font-size: 13.5px;
+      color: var(--dim);
+      line-height: 2;
+      margin-bottom: 20px;
+    }
+    .message .tagline {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: .05em;
+      text-shadow: 0 0 20px rgba(201,168,76,.4);
+    }
+
+    /* ── footer ── */
+    .footer {
+      text-align: center;
+      margin-top: 48px;
+      font-size: 11px;
+      color: rgba(245,240,232,.2);
+      letter-spacing: .2em;
+    }
+
+    /* ── print ── */
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      .card { border-color: #ccc; background: #fafafa; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="header">
+    <p class="jp">設計図 · BLUEPRINT · 2026</p>
+    <h1>SORA</h1>
+    <div class="divider"></div>
+    <p class="sub">祭りを作りながら、世界を旅する</p>
+  </header>
+
+  <!-- ROW 1: DREAM + VISION -->
+  <div class="grid-2">
+
+    <div class="card">
+      <p class="card-label">夢 · Dream</p>
+      <div class="dream-quote">
+        世界のどこかで、<br>
+        見知らぬ人たちが<br>
+        日本の祭りで笑っている。<br><br>
+        その祭りを作ったのは、自分だ。
+      </div>
+      <p>場所は決まっていない。言語も関係ない。<br>仲間さえいれば、祭りはできる。</p>
+    </div>
+
+    <div class="card">
+      <p class="card-label">10年後のビジョン</p>
+      <ul class="vision-list">
+        <li><span class="icon">🏮</span>世界10都市以上でOMATURI FES開催</li>
+        <li><span class="icon">🌏</span>グローブのピンが10個以上光っている</li>
+        <li><span class="icon">☕</span>OMATURI TALKに世界中のリピーター</li>
+        <li><span class="icon">✈️</span>一つの場所に縛られていない</li>
+        <li><span class="icon">🤝</span>NAKAMAが世界中にいる</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- ROW 2: OMATURI TALK -->
+  <div class="grid-2">
+
+    <div class="card highlight" style="grid-column: 1 / -1;">
+      <p class="card-label">企画 · OMATURI TALK</p>
+      <h2 style="font-size:28px; color: var(--gold); text-shadow: 0 0 20px rgba(201,168,76,.4);">
+        🏮 OMATURI TALK
+      </h2>
+      <p style="margin-bottom: 24px; font-style: italic; color: var(--gold); font-size: 14px;">
+        "Every session is a festival."
+      </p>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div>
+          <div class="session-row">
+            <span class="session-badge">TALK</span>
+            <div class="session-info">
+              <strong>OMATURI TALK（通常）</strong>
+              月2回 · 3〜4人 · 60分 · $15/チケット<br>
+              テーマトーク + 日本語フレーズ + 体験談
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="session-row">
+            <span class="session-badge">FES</span>
+            <div class="session-info">
+              <strong>OMATURI TALK FES</strong>
+              月1回 · 5〜6人 · 90分 · $20/チケット<br>
+              マイタウン×日本文化 + ユーモアバトル
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(201,168,76,.2); font-size: 12px; color: var(--dim);">
+        🛠 Zoom &nbsp;·&nbsp; tl;dv（議事録・無料）&nbsp;·&nbsp; JotMe（リアルタイム翻訳）&nbsp;·&nbsp; Calendly（予約）&nbsp;·&nbsp; PayPal（支払い）
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ROW 3: MONEY + FLOW -->
+  <div class="grid-2">
+
+    <div class="card">
+      <p class="card-label">マネタイズ · Revenue</p>
+      <div class="money-row">
+        <span class="label">TALK · $15 × 4人 × 月2回</span>
+        <span class="amount">$120</span>
+      </div>
+      <div class="money-row">
+        <span class="label">FES · $20 × 5人 × 月1回</span>
+        <span class="amount">$100</span>
+      </div>
+      <div class="money-total">
+        スタート時の月収
+        <span class="big">$220〜</span>
+      </div>
+      <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(201,168,76,.12);">
+        <div class="money-row">
+          <span class="label">軌道に乗ったら</span>
+          <span class="amount" style="font-size: 22px;">$480〜/月</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="card-label">集客の流れ · Funnel</p>
+      <div class="flow">
+        <div class="flow-step">
+          <div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div>
+          <div class="flow-text"><strong>SNS（Threads / Instagram）</strong><span>体験談・日本語Tips・祭り動画</span></div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div>
+          <div class="flow-text"><strong>HP（ポートフォリオ）</strong><span>実績・世界観・信頼を見せる</span></div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div>
+          <div class="flow-text"><strong>Calendly で予約</strong><span>チケット4席限定 → FOMO</span></div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-line"><div class="flow-dot"></div><div class="flow-connector"></div></div>
+          <div class="flow-text"><strong>Zoom で開催</strong><span>翻訳字幕 · 議事録プレゼント</span></div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-line"><div class="flow-dot"></div></div>
+          <div class="flow-text"><strong>リピート + 口コミ + SNSシェア</strong><span>仲間が仲間を呼ぶ</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ROW 4: TODO + MESSAGE -->
+  <div class="grid-2">
+
+    <div class="card">
+      <p class="card-label">今すぐやること · Next Actions</p>
+      <ul class="todo-list">
+        <li><span class="checkbox"></span>tl;dv 登録（無料・今日）</li>
+        <li><span class="checkbox"></span>Calendly で日程設定（20:00〜21:00 Cairns）</li>
+        <li><span class="checkbox"></span>HP を「OMATURI TALK」に更新</li>
+        <li><span class="checkbox"></span>HP を Vercel でデプロイ</li>
+        <li><span class="checkbox"></span>Threads に第1弾の投稿</li>
+        <li><span class="checkbox"></span>第1回 OMATURI TALK を開催する</li>
+      </ul>
+    </div>
+
+    <div class="message">
+      <p>
+        英語に自信がなかった。<br>
+        お金もなかった。<br>
+        人が来るか分からなかった。<br><br>
+        それでもタスマニアで祭りを作った。<br>
+        100人が来た。
+      </p>
+      <div class="tagline">
+        完璧じゃなくていい。<br>まずやる。仲間ができる。祭りになる。
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="footer">
+    SORA · OMATURI TALK · 2026 &nbsp;·&nbsp; 仲間を増やして、祭りを作る
+  </footer>
+
+</div>
+</body>
+</html>
