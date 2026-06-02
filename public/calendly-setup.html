@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OMATURI TALK — Calendly Setup Sheet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #f9f9f9; color: #1a1a1a; padding: 48px 24px; }
+    .page { max-width: 860px; margin: 0 auto; }
+
+    h1 { font-size: 28px; font-weight: 900; color: #CC1100; margin-bottom: 4px; }
+    .subtitle { font-size: 14px; color: #888; margin-bottom: 8px; }
+    .how-to { background: #fff3f3; border-left: 4px solid #CC1100; padding: 14px 18px; margin-bottom: 36px; font-size: 14px; line-height: 1.8; color: #333; }
+    .how-to strong { color: #CC1100; }
+
+    .session { background: #fff; border: 1px solid #e0e0e0; margin-bottom: 24px; }
+    .session-header { display: flex; align-items: center; gap: 14px; padding: 14px 20px; background: #CC1100; }
+    .session-num { font-size: 11px; letter-spacing: 0.25em; color: rgba(255,255,255,0.6); font-weight: 700; min-width: 36px; }
+    .session-title { font-size: 18px; font-weight: 900; color: #fff; }
+    .session-sub { font-size: 12px; color: rgba(255,255,255,0.7); margin-left: auto; font-style: italic; }
+
+    .session-body { padding: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 600px) { .session-body { grid-template-columns: 1fr; } }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 10px; letter-spacing: 0.2em; color: #CC1100; font-weight: 700; text-transform: uppercase; }
+    .field .val {
+      background: #f5f5f5; border: 1px solid #ddd; padding: 10px 14px;
+      font-size: 14px; color: #1a1a1a; line-height: 1.7;
+      cursor: pointer; transition: background 0.15s; white-space: pre-wrap;
+      font-family: 'Inter', sans-serif;
+    }
+    .field .val:hover { background: #fff3f3; border-color: #CC1100; }
+    .copy-hint { font-size: 10px; color: #aaa; margin-top: 2px; }
+
+    .status-row { padding: 10px 20px; background: #fafafa; border-top: 1px solid #eee; display: flex; gap: 10px; align-items: center; }
+    .badge { font-size: 10px; letter-spacing: 0.15em; padding: 3px 10px; font-weight: 700; border: 1px solid; }
+    .badge.open  { color: #00880a; border-color: #00880a; background: #f0fff1; }
+    .badge.done  { color: #888; border-color: #ccc; background: #f5f5f5; }
+    .badge.soon  { color: #CC6600; border-color: #CC6600; background: #fff8f0; }
+
+    .top-tip { font-size: 12px; color: #666; }
+
+    .tracker { margin-top: 48px; }
+    .tracker h2 { font-size: 18px; font-weight: 900; margin-bottom: 12px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; font-size: 13px; }
+    th { background: #CC1100; color: #fff; padding: 10px 12px; text-align: left; font-size: 11px; letter-spacing: 0.15em; }
+    td { padding: 10px 12px; border-bottom: 1px solid #eee; vertical-align: top; }
+    tr:hover td { background: #fff8f8; }
+    .check { color: #CC1100; font-weight: 900; font-size: 16px; }
+
+    footer { text-align: center; margin-top: 48px; font-size: 12px; color: #bbb; }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <h1>OMATURI TALK — Calendly Setup Sheet</h1>
+  <p class="subtitle">10テーマ分のコピペ用セットアップガイド · sora.matsuri.jp</p>
+
+  <div class="how-to">
+    <strong>使い方：</strong><br>
+    1. Calendly → <strong>+ New Event Type</strong> → "One-on-One" or "Group"<br>
+    2. 下のカードから「イベント名」「URL」「説明文」をクリックしてコピー → Calendlyに貼り付け<br>
+    3. 所要時間：<strong>60分</strong>　定員：<strong>4人</strong>（Group設定）<br>
+    4. 次のセッションが近づいたら「公開」、終わったら「非公開」に切り替える
+  </div>
+
+  <!-- 01 OPENING -->
+  <div class="session">
+    <div class="session-header">
+      <span class="session-num">01</span>
+      <span class="session-title">OMATURI TALK — OPENING</span>
+      <span class="session-sub">第1回 · 導入セッション</span>
+    </div>
+    <div class="session-body">
+      <div class="field">
+        <label>イベント名</label>
+        <div class="val" onclick="copyText(this)">OMATURI TALK — OPENING</div>
+        <span class="copy-hint">クリックでコピー</span>
+      </div>
+      <div class="field">
+        <label>URL スラッグ</label>
+        <div class="val" onclick="copyText(this)">omaturi-opening</div>
+      </div>
+      <div class="field full">
+        <label>説明文（コピペ）</label>
+        <div class="val" onclick="copyText(this)">🎌 OMATURI TALK — OPENING
+"Which Japan is YOUR Japan?"
+
+Japan has 1 vending machine for every 23 people. Convenience stores where you can pay bills AND eat hot food. Over 1,700 official cute mascots.
+
+Tonight we explore what draws YOU to Japan — and you'll pick up a few Japanese words without even trying.
+
+✅ Zero Japanese needed — English is totally fine!
+✅ Small group (max 4 people) — everyone talks
+✅ 60 min on Zoom
+✅ Phrase sheet sent after the session
+
+⚠️ This is Session 1. If you've joined before, check for a different topic!</div>
+      </div>
+    </div>
+    <div class="status-row">
+      <span class="badge done">DONE — 非公開に</span>
+      <span class="top-tip">終了後は Calendly で「Hide from public」に設定</span>
+    </div>
+  </div>
+
+  <!-- 02 ANIME -->
+  <div class="session">
+    <div class="session-header">
+      <span class="session-num">02</span>
+      <span class="session-title">OMATURI TALK — ANIME</span>
+      <span class="session-sub">第2回 · アニメ</span>
+    </div>
+    <div class="session-body">
+      <div class="field">
+        <label>イベント名</label>
+        <div class="val" onclick="copyText(this)">OMATURI TALK — ANIME</div>
+      </div>
+      <div class="field">
+        <label>URL スラッグ</label>
+        <div class="val" onclick="copyText(this)">omaturi-anime</div>
+      </div>
+      <div class="field full">
+        <label>説明文</label>
+        <div class="val" onclick="copyText(this)">🎌 OMATURI TALK — ANIME
+"Anime Japanese vs Real Japanese"
+
+"Nani?!" "Ore wa..." "Senpai noticed me." — sounds familiar?
+
+Tonight we break down what anime actually taught you about Japanese, what's real, what's exaggerated, and what you can actually use at a convenience store.
+
+✅ Zero Japanese needed — English is totally fine!
+✅ Small group (max 4 people) — everyone talks
+✅ 60 min on Zoom
+✅ Phrase sheet sent after the session
+
+💡 New to OMATURI TALK? Welcome! No need to join Session 1 first.</div>
+      </div>
+    </div>
+    <div class="status-row">
+      <span class="badge soon">NEXT — 公開タイミングを決めて</span>
+    </div>
+  </div>
+
+  <!-- 03 FOOD -->
+  <div class="session">
+    <div class="session-header">
+      <span class="session-num">03</span>
+      <span class="session-title">OMATURI TALK — FOOD</span>
+      <span class="session-sub">第3回 · 食べ物</span>
+    </div>
+    <div class="session-body">
+      <div class="field">
+        <label>イベント名</label>
+        <div class="val" onclick="copyText(this)">OMATURI TALK — FOOD</div>
+      </div>
+      <div class="field">
+        <label>URL スラッグ</label>
+        <div class="val" onclick="copyText(this)">omaturi-food</div>
+      </div>
+      <div class="field full">
+        <label>説明文</label>
+        <div class="val" onclick="copyText(this)">🎌 OMATURI TALK — FOOD
+"Sushi Words & Ramen Rules"
+
+Would you put ketchup on sushi? (Please don't.) Do you know the unwritten rules of a ramen shop?
+
+Tonight we dig into Japanese food culture — the words, the rituals, the "why do they do THAT?" moments. And yes, we'll practice ordering in Japanese.
+
+✅ Zero Japanese needed — English is totally fine!
+✅ Small group (max 4 people) — everyone talks
+✅ 60 min on Zoom
+✅ Phrase sheet sent after the session
+
+💡 Each OMATURI TALK session is a standalone topic — join any time!</div>
+      </div>
+    </div>
+    <div class="status-row">
+      <span class="badge soon">UPCOMING — まだ非公開でOK</span>
+    </div>
+  </div>
+
+  <!-- 04 WORDS -->
+  <div class="session">
+    <div class="session-header">
+      <span class="session-num">04</span>
+      <span class="session-title">OMATURI TALK — WORDS</span>
+      <span class="session-sub">第4回 · 翻訳できない日本語</span>
+    </div>
+    <div class="session-body">
+      <div class="field">
+        <label>イベント名</label>
+        <div class="val" onclick="copyText(this)">OMATURI TALK — WORDS</div>
+      </div>
+      <div class="field">
+        <label>URL スラッグ</label>
+        <div class="val" onclick="copyText(this)">omaturi-words</div>
+      </div>
+      <div class="field full">
+        <label>説明文</label>
+        <div class="val" onclick="copyText(this)">🎌 OMATURI TALK — WORDS
+"Japanese Words You Can't Translate"
+
+木漏れ日 (komorebi) — the sunlight filtering through leaves. 木漏れ日 has no English translation. Because English never needed one.
+
+Tonight we explore the Japanese words that reveal how differently Japan sees the world — and what they say about the people who use them.
+
+✅ Zero Japanese needed — English is totally fine!
+✅ Small group (max 4 people) — everyone talks
+✅ 60 min on Zoom
+✅ Phrase sheet sent after the session
+
+💡 Each OMATURI TALK session is a standalone topic — join any time!</div>
+      </div>
+    </div>
+    <div class="status-row">
+      <span class="badge soon">UPCOMING — まだ非公開でOK</span>
+    </div>
+  </div>
+
+  <!-- 05 DAILY LIFE -->
+  <div class="session">
+    <div class="session-header">
+      <span class="session-num">05</span>
+      <span class="session-title">OMATURI TALK — DAILY LIFE</span>
+      <span class="session-sub">第5回 · 日本の日常</span>
+    </div>
+    <div class="session-body">
+      <div class="field">
+        <label>イベント名</label>
+        <div class="val" onclick="copyText(this)">OMATURI TALK — DAILY LIFE</div>
+      </div>
+      <div class="field">
+        <label>URL スラッグ</label>
+        <div class="val" onclick="copyText(this)">omaturi-daily-life</div>
+      </div>
+      <div class="field full">
+        <label>説明文</label>
+        <div class="val" onclick="copyText(this)">🎌 OMATURI TALK — DAILY LIFE
+"Why Do Japanese People Take Off Their Shoes?"
+
+It's not just about cleanliness. There's a whole philosophy behind it. And it's everywhere — homes, some restaurants, certain offices, even some changing rooms.
+
+Tonight we unpack the little everyday rituals of Japan that confuse, fascinate, and charme foreigners — and the words that come with them.
+
+✅ Zero Japanese needed — English is totally fine!
+✅ Small group (max 4 people) — everyone talks
+✅ 60 min on Zoom
+✅ Phrase sheet sent after the session
+
+💡 Each OMATURI TALK session is a standalone topic — join any time!</div>
+      </div>
+    </div>
+    <div class="status-row">
+      <span class="badge soon">UPCOMING — まだ非公開でOK</span>
+    </div>
+  </div>
+
+  <!-- 06 FESTIVAL -->
+  <div class="session">
+    <div class="session-header">
+      <span class="session-num">06</span>
+      <span class="session-title">OMATURI TALK — FESTIVAL</span>
+      <span class="session-sub">第6回 · 祭り</span>
+    </div>
+    <div class="session-body">
+      <div class="field">
+        <label>イベント名</label>
+        <div class="val" onclick="copyText(this)">OMATURI TALK — FESTIVAL</div>
+      </div>
+      <div class="field">
+        <label>URL スラッグ</label>
+        <div class="val" onclick="copyText(this)">omaturi-festival</div>
+      </div>
+      <div class="field full">
+        <label>説明文</label>
+        <div class="val" onclick="copyText(this)">🎌 OMATURI TALK — FESTIVAL
+"Wasshoi! The Sound of Japan at Its Loudest"
+
+わっしょい！ — When a whole town carries a portable shrine through the streets, everyone shouts this together. No one sits out. No one watches from the side. Everyone lifts.
+
+Tonight we explore Japanese festival culture — the chants, the sounds, the costumes, and why Sora has performed yosakoi in 4 countries and counting.
+
+✅ Zero Japanese needed — English is totally fine!
+✅ Small group (max 4 people) — everyone talks
+✅ 60 min on Zoom
+✅ Phrase sheet sent after the session
+
+💡 Each OMATURI TALK session is a standalone topic — join any time!</div>
+      </div>
+    </div>
+    <div class="status-row">
+      <span class="badge soon">UPCOMING — まだ非公開でOK</span>
+    </div>
+  </div>
+
+  <!-- 07 GAMES -->
+  <div class="session">
+    <div class="session-header">
+      <span class="session-num">07</span>
+      <span class="session-title">OMATURI TALK — GAMES</span>
+      <span class="session-sub">第7回 · 日本の遊び</span>
+    </div>
+    <div class="session-body">
+      <div class="field">
+        <label>イベント名</label>
+        <div class="val" onclick="copyText(this)">OMATURI TALK — GAMES</div>
+      </div>
+      <div class="field">
+        <label>URL スラッグ</label>
+        <div class="val" onclick="copyText(this)">omaturi-games</div>
+      </div>
+      <div class="field full">
+        <label>説明文</label>
+        <div class="val" onclick="copyText(this)">🎌 OMATURI TALK — GAMES
+"How Japanese Kids Play — and What It Says About Japan"
+
+Kendama. Hanafuda. Karuta. Oni gokko. Japanese childhood games aren't just games — they're tiny windows into how Japan thinks about patience, skill, and community.
+
+Tonight we play, we talk, we laugh. No Japanese experience needed. Just bring the energy.
+
+✅ Zero Japanese needed — English is totally fine!
+✅ Small group (max 4 people) — everyone talks
+✅ 60 min on Zoom
+✅ Phrase sheet sent after the session
+
+💡 Each OMATURI TALK session is a standalone topic — join any time!</div>
+      </div>
+    </div>
+    <div class="status-row">
+      <span class="badge soon">UPCOMING — まだ非公開でOK</span>
+    </div>
+  </div>
+
+  <!-- 08 FASHION -->
+  <div class="session">
+    <div class="session-header">
+      <span class="session-num">08</span>
+      <span class="session-title">OMATURI TALK — FASHION</span>
+      <span class="session-sub">第8回 · 着物・ファッション</span>
+    </div>
+    <div class="session-body">
+      <div class="field">
+        <label>イベント名</label>
+        <div class="val" onclick="copyText(this)">OMATURI TALK — FASHION</div>
+      </div>
+      <div class="field">
+        <label>URL スラッグ</label>
+        <div class="val" onclick="copyText(this)">omaturi-fashion</div>
+      </div>
+      <div class="field full">
+        <label>説明文</label>
+        <div class="val" onclick="copyText(this)">🎌 OMATURI TALK — FASHION
+"Kimono, Yukata, Happi — Japan Wears Its Culture"
+
+A kimono isn't just a dress. The way you tie it, the color you choose, the pattern on the fabric — all of it means something. And there's a whole vocabulary for getting it wrong.
+
+Tonight we break down Japanese fashion culture — traditional and modern — and the words that come with it.
+
+✅ Zero Japanese needed — English is totally fine!
+✅ Small group (max 4 people) — everyone talks
+✅ 60 min on Zoom
+✅ Phrase sheet sent after the session
+
+💡 Each OMATURI TALK session is a standalone topic — join any time!</div>
+      </div>
+    </div>
+    <div class="status-row">
+      <span class="badge soon">UPCOMING — まだ非公開でOK</span>
+    </div>
+  </div>
+
+  <!-- 09 SEASONS -->
+  <div class="session">
+    <div class="session-header">
+      <span class="session-num">09</span>
+      <span class="session-title">OMATURI TALK — SEASONS</span>
+      <span class="session-sub">第9回 · 四季</span>
+    </div>
+    <div class="session-body">
+      <div class="field">
+        <label>イベント名</label>
+        <div class="val" onclick="copyText(this)">OMATURI TALK — SEASONS</div>
+      </div>
+      <div class="field">
+        <label>URL スラッグ</label>
+        <div class="val" onclick="copyText(this)">omaturi-seasons</div>
+      </div>
+      <div class="field full">
+        <label>説明文</label>
+        <div class="val" onclick="copyText(this)">🎌 OMATURI TALK — SEASONS
+"Japan Has a Ritual for Every Season — And a Word for Every Feeling"
+
+Cherry blossoms in spring. Fireworks in summer. Momiji in autumn. Snow in winter. Japan doesn't just experience the seasons — it celebrates them with food, rituals, and language.
+
+Tonight we explore how Japan turns the passage of time into culture.
+
+✅ Zero Japanese needed — English is totally fine!
+✅ Small group (max 4 people) — everyone talks
+✅ 60 min on Zoom
+✅ Phrase sheet sent after the session
+
+💡 Each OMATURI TALK session is a standalone topic — join any time!</div>
+      </div>
+    </div>
+    <div class="status-row">
+      <span class="badge soon">UPCOMING — まだ非公開でOK</span>
+    </div>
+  </div>
+
+  <!-- 10 MANNERS -->
+  <div class="session">
+    <div class="session-header">
+      <span class="session-num">10</span>
+      <span class="session-title">OMATURI TALK — MANNERS</span>
+      <span class="session-sub">第10回 · マナー</span>
+    </div>
+    <div class="session-body">
+      <div class="field">
+        <label>イベント名</label>
+        <div class="val" onclick="copyText(this)">OMATURI TALK — MANNERS</div>
+      </div>
+      <div class="field">
+        <label>URL スラッグ</label>
+        <div class="val" onclick="copyText(this)">omaturi-manners</div>
+      </div>
+      <div class="field full">
+        <label>説明文</label>
+        <div class="val" onclick="copyText(this)">🎌 OMATURI TALK — MANNERS
+"Why Do Japanese People Apologize So Much?"
+
+すみません. ごめんなさい. 申し訳ありません. Three ways to say sorry — and each one means something different. Japanese politeness isn't just manners. It's a whole social system.
+
+Tonight we decode it — what's rude, what's kind, what accidentally offends, and why bowing is more complicated than it looks.
+
+✅ Zero Japanese needed — English is totally fine!
+✅ Small group (max 4 people) — everyone talks
+✅ 60 min on Zoom
+✅ Phrase sheet sent after the session
+
+💡 Each OMATURI TALK session is a standalone topic — join any time!</div>
+      </div>
+    </div>
+    <div class="status-row">
+      <span class="badge soon">UPCOMING — まだ非公開でOK</span>
+    </div>
+  </div>
+
+  <!-- PARTICIPANT TRACKER -->
+  <div class="tracker">
+    <h2>参加記録トラッカー（印刷用）</h2>
+    <p style="font-size:13px; color:#666; margin-bottom:14px;">セッション後に ✅ を入れていくだけ。ダブり防止に使ってください。</p>
+    <table>
+      <thead>
+        <tr>
+          <th>名前 / Name</th>
+          <th>OPENING</th>
+          <th>ANIME</th>
+          <th>FOOD</th>
+          <th>WORDS</th>
+          <th>DAILY<br>LIFE</th>
+          <th>FESTIVAL</th>
+          <th>GAMES</th>
+          <th>FASHION</th>
+          <th>SEASONS</th>
+          <th>MANNERS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>OMATURI TALK · sora.matsuri.jp · Sora Kato</footer>
+</div>
+
+<script>
+  function copyText(el) {
+    navigator.clipboard.writeText(el.innerText).then(() => {
+      const orig = el.style.background;
+      el.style.background = '#ffe0e0';
+      setTimeout(() => { el.style.background = orig; }, 400);
+    });
+  }
+</script>
+</body>
+</html>
